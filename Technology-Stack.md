@@ -87,7 +87,12 @@ Routes can be specified in the blueprint
 
 The package needs to be exported.
 
-
+```
+mvn org.ops4j:maven-pax-plugin:create-project \
+  -DgroupId=ca.islandora.helloworld \
+  -DartifactId=islandora-hello-world \
+  -Dversion=1.0-SNAPSHOT
+```
 
 ## Apache ActiveMQ
 
