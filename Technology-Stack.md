@@ -1,6 +1,6 @@
 Alpaca contains several OSGI modules or bundles.  They are grouped together as features and deployed to Karaf container.
 
-## [OSGi](https://en.wikipedia.org/wiki/OSGi)
+## [OSGi](https://www.osgi.org/developer/architecture/)
 OSGi is a specification to develop and deploy modular Java applications.  It allows for dynamic deployment (hot deployment) and dependency management. 
 
 The base unit of resources is called a bundle.  Bundle is similar to a jar file, with additional information to be processed as an OSGi component.  Several bundles can be grouped together into a Feature and installed together.  OSGi bundles can be run on containers implementing the OSGi specification.  Apache Karaf one such container
@@ -8,7 +8,7 @@ The base unit of resources is called a bundle.  Bundle is similar to a jar file,
 ## [Karaf](https://karaf.apache.org/manual/latest/overview.html)
 Apache Karaf is a container that can be used to deploy an array of applications such servlets, apache camel components, jars etc. 
 
-### Karaf - Hello World Bundle
+### Karaf - Bundle - Hello World 
 Download a bundle to the vagrant.  An example hello world bundle is here: https://github.com/moghaddam/developmentor/blob/master/helloworld/target/helloworld-1.0.0.jar
 
 In Islandora CLAW vagrant, you can login to Karaf using ssh.  The password is karaf.
@@ -39,9 +39,21 @@ Goodbye World!
 karaf@root(bundle)> 
 ```
 
-### Karaf - Hello World Features
+### Karaf - Features - Hello World 
+Karaf Features allows for bundles to be grouped, managed and deployed together.  Features can be nested as well.  Feature files of frameworks such as Apache Camel or Apache ActiveMQ can be used to deploy those services.  
 
+A simple Features file is as below.
+
+```
+<features>
+  <feature name='greeter_server' version='1.0'>
+    <bundle>file:///home/helloworld-1.0.0.jar</bundle>
+    <bundle>file:///home/helloworld2-1.0.0.jar</bundle>
+  </feature>
+</features>
+```
 
 
 ## References
 * [OSGI for Beginners](http://www.theserverside.com/news/1363825/OSGi-for-Beginners)
+* [Playing with Apache Karaf Console](http://www.javaindeed.com/playing-with-apache-karaf-console/)
