@@ -74,12 +74,20 @@ Goodbye World!
 
 ```
 
-## [Gradle](https://docs.gradle.org/current/userguide/tutorial_using_tasks.html)exit
+## [Gradle](https://docs.gradle.org/current/userguide/tutorial_using_tasks.html)
 Gradle is used by Alpaca as a build and package management tool.  It is similar to Maven.  
 
 
 ## Apache Camel
 Apache Camel is an integration framework that aids in implementing integration patterns.  
+
+### Running Apache Camel Routes as OSGi
+Routes can be specified in the blueprint
+* http://camel.apache.org/how-to-run-camel-in-a-osgi-container.html
+
+The package needs to be exported.
+
+
 
 ## Apache ActiveMQ
 
