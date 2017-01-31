@@ -74,6 +74,11 @@ Goodbye World!
 
 ```
 
+## Gradle 
+
+## Apache Camel
+
+## Apache ActiveMQ
 
 ## References
 * [OSGI for Beginners](http://www.theserverside.com/news/1363825/OSGi-for-Beginners)
