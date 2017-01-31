@@ -11,7 +11,8 @@ Apache Karaf is a container that can be used to deploy an array of applications 
 ### Karaf - Bundle - Hello World 
 Download a bundle to the vagrant.  An example hello world bundle is here: https://github.com/moghaddam/developmentor/blob/master/helloworld/target/helloworld-1.0.0.jar
 
-In Islandora CLAW vagrant, you can login to Karaf using ssh.  The password is karaf.
+In Islandora CLAW vagrant, you can login to Karaf using ssh.  The password is karaf.  Note that you can use linux commands such as grep in addition to Karaf commands.  
+
 ```
 ssh -p 8101 karaf@localhost
 ```
@@ -42,7 +43,7 @@ karaf@root(bundle)>
 ### Karaf - Features - Hello World 
 Karaf Features allows for bundles to be grouped, managed and deployed together.  Features can be nested as well.  Feature files of frameworks such as Apache Camel or Apache ActiveMQ can be used to deploy those services.  
 
-A simple Features file is as below.
+A simple Features file is as below.  
 
 ```
 <features>
@@ -53,7 +54,28 @@ A simple Features file is as below.
 </features>
 ```
 
+You can add the features to Karaf as below:
+```
+karaf@root()> feature:repo-add file:///home/features.xml
+```
+You can install the feature's bundles as below.  
+
+```
+karaf@root(feature)> install greeter_server
+Hello World 2 !
+Hello World!
+```
+
+Uninstalling the feature.
+```
+karaf@root(feature)> uninstall greeter_server
+Goodbye World 2 !
+Goodbye World!
+
+```
+
 
 ## References
 * [OSGI for Beginners](http://www.theserverside.com/news/1363825/OSGi-for-Beginners)
 * [Playing with Apache Karaf Console](http://www.javaindeed.com/playing-with-apache-karaf-console/)
+* [Karaf Quick Start](https://karaf.apache.org/manual/latest/quick-start.html)
