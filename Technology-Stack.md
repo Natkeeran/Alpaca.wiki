@@ -82,11 +82,6 @@ Gradle is used by Alpaca as a build and package management tool.  It is similar 
 Apache Camel is an integration framework that aids in implementing integration patterns.  
 
 ### Running Apache Camel Routes as OSGi
-Routes can be specified in the blueprint
-* http://camel.apache.org/how-to-run-camel-in-a-osgi-container.html
-
-The package needs to be exported.
-
 ```
 mvn archetype:generate -DarchetypeGroupId=org.apache.camel.archetypes -DarchetypeArtifactId=camel-archetype-blueprint -DarchetypeVersion=2.9.0 -DarchetypeRepository=https://repository.apache.org/content/groups/snapshots-g
 ```
