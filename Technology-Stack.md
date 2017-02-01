@@ -1,6 +1,5 @@
 Alpaca contains several OSGI modules or bundles.  They are grouped together as features and deployed to Karaf container.
 
-
 ## [OSGi](https://www.osgi.org/developer/architecture/)
 OSGi is a specification to develop and deploy modular Java applications.  It allows for dynamic deployment (hot deployment) and dependency management. 
 
@@ -83,6 +82,8 @@ Gradle is used by Alpaca as a build and package management tool.  It is similar 
 Apache Camel is an integration framework that aids in implementing integration patterns.  
 
 ### Running Apache Camel Routes as OSGi
+Maven has camel-archetype-blueprint which can be used to create apache-camel OSGi bundle project structure.  
+
 ```
 mvn archetype:generate -DarchetypeGroupId=org.apache.camel.archetypes -DarchetypeArtifactId=camel-archetype-blueprint -DarchetypeVersion=2.9.0 -DarchetypeRepository=https://repository.apache.org/content/groups/snapshots-g
 ```
