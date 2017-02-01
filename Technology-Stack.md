@@ -78,7 +78,7 @@ Goodbye World!
 Gradle is used by Alpaca as a build and package management tool.  It is similar to Maven.  
 
 
-## Apache Camel
+## [Apache Camel](http://camel.apache.org/book-getting-started.html)
 Apache Camel is an integration framework that aids in implementing integration patterns.  
 
 ### Running Apache Camel Routes as OSGi
@@ -88,9 +88,10 @@ Maven has camel-archetype-blueprint which can be used to create apache-camel OSG
 mvn archetype:generate -DarchetypeGroupId=org.apache.camel.archetypes -DarchetypeArtifactId=camel-archetype-blueprint -DarchetypeVersion=2.9.0 -DarchetypeRepository=https://repository.apache.org/content/groups/snapshots-g
 ```
 
-## Apache ActiveMQ
+## [Apache ActiveMQ](http://activemq.apache.org/getting-started.html)
 
 ## References
 * [OSGI for Beginners](http://www.theserverside.com/news/1363825/OSGi-for-Beginners)
 * [Playing with Apache Karaf Console](http://www.javaindeed.com/playing-with-apache-karaf-console/)
 * [Karaf Quick Start](https://karaf.apache.org/manual/latest/quick-start.html)
+* [ActiveMQ Introduction](http://tech.lalitbhatt.net/2014/08/activemq-introduction.html)
