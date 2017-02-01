@@ -1,5 +1,7 @@
 Alpaca contains several OSGI modules or bundles.  They are grouped together as features and deployed to Karaf container.
 
+The bundles Alpaca contains build using Apache Camel Contexts.
+
 ## [OSGi](https://www.osgi.org/developer/architecture/)
 OSGi is a specification to develop and deploy modular Java applications.  It allows for dynamic deployment (hot deployment) and dependency management. 
 
