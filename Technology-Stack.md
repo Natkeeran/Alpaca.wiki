@@ -88,10 +88,7 @@ Routes can be specified in the blueprint
 The package needs to be exported.
 
 ```
-mvn org.ops4j:maven-pax-plugin:create-project \
-  -DgroupId=ca.islandora.helloworld \
-  -DartifactId=islandora-hello-world \
-  -Dversion=1.0-SNAPSHOT
+mvn archetype:generate -DarchetypeGroupId=org.apache.camel.archetypes -DarchetypeArtifactId=camel-archetype-blueprint -DarchetypeVersion=2.9.0 -DarchetypeRepository=https://repository.apache.org/content/groups/snapshots-g
 ```
 
 ## Apache ActiveMQ
