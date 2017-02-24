@@ -81,12 +81,129 @@ Gradle is used by Alpaca as a build and package management tool.  It is similar 
 ## [Apache Camel](http://camel.apache.org/book-getting-started.html)
 Apache Camel is an integration framework that aids in implementing integration patterns.  
 
-### Running Apache Camel Routes as OSGi
+### Alpaca - Apache Camel HelloWorld
 Maven has camel-archetype-blueprint which can be used to create apache-camel OSGi bundle project structure.  
 
+#### Creating a project / bundle under Alpaca
 ```
 mvn archetype:generate -DarchetypeGroupId=org.apache.camel.archetypes -DarchetypeArtifactId=camel-archetype-blueprint -DarchetypeVersion=2.9.0 -DarchetypeRepository=https://repository.apache.org/content/groups/snapshots-g
 ```
+
+However, it is easier to copy the structure of an existing project such as islandora-connector-broadcast[](https://github.com/Islandora-CLAW/Alpaca/tree/master/islandora-connector-broadcast).
+
+```
+cp -R islandora-connector-broadcast/ islandora-connector-helloworld
+
+```
+Open the project in your IDE.  In Eclipse, you can go to File | Open Projects from File System and navigate the new folder.  
+
+We need to rename the configuration, java and build files to reflect the helloworld project.  
+
+* src -> main -> cfg -> ca.islandora.alpaca.connector.helloworld.cfg
+* src -> main -> java -> ca -> islandora -> alpaca -> connector -> helloworld
+* src -> main -> java -> ca -> islandora -> alpaca -> connector -> helloworld -> HelloworldRouter.java
+* Also change the content of the above file to log Hello World
+```
+package ca.islandora.alpaca.connector.helloworld;
+
+import static org.apache.camel.LoggingLevel.INFO;
+
+import org.apache.camel.builder.RouteBuilder;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+public class HelloworldRouter extends RouteBuilder {
+
+    private static final Logger LOGGER = LoggerFactory.getLogger(HelloworldRouter.class);
+
+    /**
+     * Configure the message route workflow.
+     */
+    public void configure() throws Exception {
+
+        // Hello World.
+    	from("timer:foo?period=5000").log(INFO, LOGGER, "Hello World");
+    }
+}
+
+```
+
+* src -> main -> resource -> OSGI-INF -> blueprint -> blueprint.xml 
+Change the content of this file to reflect Helloworld package.  
+
+* src -> build.gradle
+```
+apply plugin: 'osgi'
+
+description = 'Islandora CLAW HelloWorld'
+
+dependencies {
+    compile group: 'org.apache.camel', name: 'camel-core', version: camelVersion
+    compile group: 'org.apache.camel', name: 'camel-blueprint', version: camelVersion
+    compile group: 'org.apache.activemq', name: 'activemq-camel', version: activemqVersion
+    compile group: 'org.slf4j', name: 'slf4j-api', version: slf4jVersion
+    testCompile group: 'org.apache.camel', name: 'camel-test-blueprint', version: camelVersion
+}
+
+jar {
+    manifest {
+        description project.description
+        docURL project.docURL
+        vendor project.vendor
+        license project.license
+
+        instruction 'Import-Package', 'org.apache.activemq.camel.component,' +
+                            "org.apache.camel;version=\"${camelVersionRange}\"," +
+                            defaultOsgiImports
+        instruction 'Export-Package', 'ca.islandora.alpaca.connector.helloworld'
+    }
+}
+
+artifacts {
+    archives (file('build/cfg/main/ca.islandora.alpaca.connector.helloworld.cfg')) {
+        classifier 'configuration'
+        type 'cfg'
+    }
+}
+```
+
+#### Building the bundle
+To build this project, we have to update the Alpaca build settings.  Include and add the project in Alpaca -> settings.gradle.
+```
+include ':islandora-connector-helloworld'
+project(':islandora-connector-helloworld').projectDir = "$rootDir/islandora-connector-helloworld" as File
+```
+
+Normally, we would also have to update the karaf -> src -> main -> resources -> features.xml file to include this bundle.  However, we will be deploying the bundle directly into Karaf's Hot deployment directory.  Thus, not needed at this time.
+
+To build it from command line in Linux.
+```
+ubuntu:~/workspace/Alpaca$ sudo gradle w build
+```
+
+#### Deploying the bundle
+* Upload the bundle to the Apache Karaf deploy directory: /opt/apache-karaf-4.0.5/deploy
+* Login to Karaf
+```
+ssh -p 8101 karaf@localhost
+```
+
+* Verify that bundle is deployed
+```
+bundle:list
+```
+
+* See the log to confirm that the bundle is working.
+```
+log:tail
+```
+
+You should see a message like below:
+```
+2017-02-24 21:30:17,973 | INFO  | 12 - timer://foo | HelloworldRouter                 | 186 - ca.islandora.alpaca.islandora-connector-helloworld - 0.2.1.SNAPSHOT | Hello World
+```
+
+
 
 ## [Apache ActiveMQ](http://activemq.apache.org/getting-started.html)
 
