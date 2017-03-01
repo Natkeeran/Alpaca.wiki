@@ -203,9 +203,14 @@ You should see a message like below:
 2017-02-24 21:30:17,973 | INFO  | 12 - timer://foo | HelloworldRouter                 | 186 - ca.islandora.alpaca.islandora-connector-helloworld - 0.2.1.SNAPSHOT | Hello World
 ```
 
-
-
 ## [Apache ActiveMQ](http://activemq.apache.org/getting-started.html)
+Apache ActiveMQ is a JMS compliant Messaging Queue.  Messaging client can make use of JMS or other protocols to send messages.
+
+### Installing ActiveMQ
+Installing ActiveMQ is relatively easy.  Download the release folder from the project: http://activemq.apache.org/download.html.  Go to the activemq_install_dir/bin.  Start the ActiveMQ by using the activemq script or batch file and start command.
+```
+ubuntu:~/Applications/apache-activemq/bin$./activemq start
+```
 
 ## References
 * [OSGI for Beginners](http://www.theserverside.com/news/1363825/OSGi-for-Beginners)
