@@ -204,7 +204,7 @@ You should see a message like below:
 ```
 
 ## [Apache ActiveMQ](http://activemq.apache.org/getting-started.html)
-Apache ActiveMQ is a JMS compliant Messaging Queue.  Messaging client can make use of JMS or other protocols to send messages.
+Apache ActiveMQ is a JMS compliant Messaging Queue.  Messaging client can make use of JMS to send messages.
 
 ### Installing ActiveMQ
 Installing ActiveMQ is relatively easy.  Download the release folder from the project: http://activemq.apache.org/download.html.  Go to the activemq_install_dir/bin.  Start the ActiveMQ by using the activemq script or batch file and start command.
