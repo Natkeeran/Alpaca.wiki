@@ -215,6 +215,8 @@ ubuntu:~/Applications/apache-activemq/bin$./activemq start
 
 When ActiveMQ gets started, go to http://localhost:8161/admin/. You can login using admin:admin.
 
+Note that ActiveMQ in CLAW vagrant does not have a UI.  
+
 ## References
 * [OSGI for Beginners](http://www.theserverside.com/news/1363825/OSGi-for-Beginners)
 * [Playing with Apache Karaf Console](http://www.javaindeed.com/playing-with-apache-karaf-console/)
